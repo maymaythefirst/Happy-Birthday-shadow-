@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🤍</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #0a1cff, #243cff, #0a1cff);
+  background-size: 400% 400%;
+  animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+img {
+  max-width: 85%;
+  max-height: 60vh;
+  border-radius: 25px;
+  box-shadow: 0 0 35px rgba(255,255,255,0.4);
+  animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+button {
+  margin-top: 20px;
+  background: white;
+  color: #0a1cff;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255,255,255,0.7);
+}
+
+.message {
+  margin-top: 120px;
+  max-width: 850px;
+  padding: 45px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  line-height: 1.9;
+  font-size: 18px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1.2s ease;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="./tek-it.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <img id="photo" src="photo1.jpg" alt="Memory">
+  <button onclick="nextPhoto()">Next memory 🤍</button>
+</div>
+
+<div class="container">
+  <div class="message" id="msg">
+    <p>
+      I’m glad that I met you. You’ve seen me grow and helped me with everything
+      and anything. You listened to my nonsense and didn’t judge me for it,
+      and I’m grateful for that.
+    </p>
+
+    <p>
+      I see you as family and a trusted person. Even though sometimes we both
+      have different paths and ideas, we still stayed friends, which I’m
+      really grateful for.
+    </p>
+
+    <p>
+      Thanks for being the best person ever.<br>
+      <strong>Happy Birthday 🤍</strong>
+    </p>
+  </div>
+</div>
+
+<script>
+let index = 1; // Start at photo2 on first click
+let musicStarted = false;
+
+function nextPhoto() {
+    const img = document.getElementById("photo");
+
+    // Set the current image
+    img.src = "photo" + (index + 1) + ".jpg";
+
+    // Increment index and loop back
+    index = (index + 1) % 10; // 10 photos total
+
+    // Start music after first tap
+    if (!musicStarted) {
+        document.getElementById("music").play();
+        musicStarted = true;
+    }
+}
+
+// Show message on scroll
+window.addEventListener("scroll", () => {
+  const msg = document.getElementById("msg");
+  const rect = msg.getBoundingClientRect();
+  if (rect.top < window.innerHeight - 100) {
+    msg.classList.add("show");
+  }
+});
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "🤍";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 400);
+</script>
+
+</body>
+</html>
